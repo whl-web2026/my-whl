@@ -73,24 +73,22 @@
 
         /* 门票图片占位（到时候你替换img标签即可） */
         .ticket-img {
-            width: 220px;
-            height: 130px;
-            background: #c8102e;
-            border-radius: 8px;
-            margin-right: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 14px;
-            overflow: hidden;
-        }
-        
-        .ticket-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+           width: 260px;        /* 👈 把宽度加大一点 */
+           height: 110px;       /* 👈 把高度减小一点，让它变成横向长方形 */
+          background: #f8f9fa; /* 👈 把背景色换成和卡片一样的浅灰色，防止留白难看 */
+          border-radius: 8px;
+          margin-right: 20px;
+          overflow: hidden;
+         display: flex;
+         justify-content: center;
+       align-items: center;
+     }
+
+     .ticket-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain; /* 👈 把 cover 改成 contain！这样图片就会完整显示，绝不裁剪 */
+    }
 
         /* 门票信息区 */
         .ticket-info {
@@ -204,7 +202,7 @@
          </div>
                 <div class="ticket-info">
                     <h3>2022年中国冬季奥运会<br>短道速滑项目门票</h3>
-                    <div class="price">¥ 888 / 张</div>
+                    <div class="price">¥ 188 / 张</div>
                     <div class="quantity-control">
                         <button onclick="changeQuantity('shorttrack', -1)">-</button>
                         <input type="number" id="qty-shorttrack" value="1" min="0" onchange="updateTotal()">
@@ -233,7 +231,7 @@
         <!-- 底部结算区 -->
         <div class="shop-footer">
             <div class="total-price">
-                合计总价：<span id="total-amount">¥ 888</span>
+                合计总价：<span id="total-amount">¥ 188</span>
             </div>
             <!-- 点击触发 handlePurchase 函数 -->
             <button class="buy-btn" onclick="handlePurchase()">立即购买</button>
@@ -244,7 +242,7 @@
     <script>
         // 票价设定
         const prices = {
-            shorttrack: 888,
+            shorttrack: 188,
             figure: 688
         };
 
