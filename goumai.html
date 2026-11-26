@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>2022冬奥会 - 门票购买</title>
+    <style>
+        /* 基础重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 严格按照要求设定 1200x500 的容器，并居中显示 */
+        body {
+            background-color: #eef5f9; /* 冰雪背景色 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .ticket-shop {
+            width: 1200px;
+            height: 500px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 2px solid #c8102e; /* 中国红边框 */
+        }
+
+        /* 顶部标题栏 */
+        .shop-header {
+            height: 70px;
+            background: linear-gradient(135deg, #c8102e, #e63946);
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* 主体内容区：左右布局 */
+        .shop-main {
+            display: flex;
+            height: 350px;
+            padding: 20px 40px;
+            gap: 30px;
+        }
+
+        /* 门票卡片 */
+        .ticket-card {
+            flex: 1;
+            background: #f8f9fa;
+            border: 1px solid #dce4e8;
+            border-radius: 10px;
+            display: flex;
+            padding: 20px;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .ticket-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        /* 门票图片占位（到时候你替换img标签即可） */
+        .ticket-img {
+            width: 220px;
+            height: 130px;
+            background: #c8102e;
+            border-radius: 8px;
+            margin-right: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+            overflow: hidden;
+        }
+        
+        .ticket-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 门票信息区 */
+        .ticket-info {
+            flex: 1;
+        }
+
+        .ticket-info h3 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .ticket-info .price {
+            color: #c8102e;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* 数量选择器 */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-control button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: #dce4e8;
+            color: #333;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .quantity-control button:hover {
+            background: #c8102e;
+            color: white;
+        }
+
+        .quantity-control input {
+            width: 50px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        /* 底部结算区 */
+        .shop-footer {
+            height: 80px;
+            background: #f0f4f8;
+            border-top: 1px dashed #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .total-price {
+            font-size: 20px;
+            color: #333;
+        }
+
+        .total-price span {
+            color: #c8102e;
+            font-size: 28px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .buy-btn {
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #c8102e, #e63946);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(200, 16, 46, 0.3);
+            transition: all 0.3s;
+        }
+
+        .buy-btn:hover {
+            box-shadow: 0 6px 15px rgba(200, 16, 46, 0.5);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1200x500 的主容器 -->
+    <div class="ticket-shop">
+        <!-- 标题栏 -->
+        <div class="shop-header">
+            <span>🏆 2022年中国冬季奥运会 - 门票购买</span>
+        </div>
+
+        <!-- 门票展示区 -->
+        <div class="shop-main">
+            <!-- 短道速滑门票卡片 -->
+              <div class="ticket-card">
+                 <div class="ticket-img">
+                 <img src="duandao.jpg" alt="短道速滑门票">
+         </div>
+                <div class="ticket-info">
+                    <h3>2022年中国冬季奥运会<br>短道速滑项目门票</h3>
+                    <div class="price">¥ 888 / 张</div>
+                    <div class="quantity-control">
+                        <button onclick="changeQuantity('shorttrack', -1)">-</button>
+                        <input type="number" id="qty-shorttrack" value="1" min="0" onchange="updateTotal()">
+                        <button onclick="changeQuantity('shorttrack', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 花样滑冰门票卡片 -->
+               <div class="ticket-card">
+                   <div class="ticket-img">
+                    <img src="huayang.jpg" alt="花样滑冰门票">
+              </div>
+                <div class="ticket-info">
+                    <h3>2022年中国冬季奥运会<br>花样滑冰项目门票</h3>
+                    <div class="price">¥ 688 / 张</div>
+                    <div class="quantity-control">
+                        <button onclick="changeQuantity('figure', -1)">-</button>
+                        <input type="number" id="qty-figure" value="0" min="0" onchange="updateTotal()">
+                        <button onclick="changeQuantity('figure', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部结算区 -->
+        <div class="shop-footer">
+            <div class="total-price">
+                合计总价：<span id="total-amount">¥ 888</span>
+            </div>
+            <!-- 点击触发 handlePurchase 函数 -->
+            <button class="buy-btn" onclick="handlePurchase()">立即购买</button>
+        </div>
+    </div>
+
+    <!-- 交互逻辑 -->
+    <script>
+        // 票价设定
+        const prices = {
+            shorttrack: 888,
+            figure: 688
+        };
+
+        // 增减数量
+        function changeQuantity(type, delta) {
+            const inputId = type === 'shorttrack' ? 'qty-shorttrack' : 'qty-figure';
+            const input = document.getElementById(inputId);
+            let currentValue = parseInt(input.value) || 0;
+            let newValue = currentValue + delta;
+            
+            if (newValue < 0) newValue = 0; // 不能为负数
+            input.value = newValue;
+            
+            updateTotal(); // 更新总价
+        }
+
+        // 计算总价
+        function updateTotal() {
+            const qtyShort = parseInt(document.getElementById('qty-shorttrack').value) || 0;
+            const qtyFigure = parseInt(document.getElementById('qty-figure').value) || 0;
+
+            const total = (qtyShort * prices.shorttrack) + (qtyFigure * prices.figure);
+            
+            // 更新页面显示的金额
+            document.getElementById('total-amount').innerText = `¥ ${total}`;
+        }
+
+        // 🚨 核心修改：购买并跳转逻辑 🚨
+        function handlePurchase() {
+            const qtyShort = parseInt(document.getElementById('qty-shorttrack').value) || 0;
+            const qtyFigure = parseInt(document.getElementById('qty-figure').value) || 0;
+
+            // 1. 如果用户一张票都没选，提示选票
+            if (qtyShort === 0 && qtyFigure === 0) {
+                alert("请至少选择一张门票！");
+                return;
+            }
+
+            // 2. 询问用户是否确认购买（提供选择）
+            const confirmBuy = confirm("确认购买当前选中的门票吗？\n点击“确定”完成支付并返回主页面。");
+            
+            if (confirmBuy) {
+                // 3. 模拟购买成功
+                alert("🎉 购票成功！系统将自动为您返回网站主页面。");
+                
+                // 4. 跳转到你的主页面（请确保主页面文件名为 index.html）
+                window.location.href = "index.html"; 
+            }
+        }
+    </script>
+</body>
+</html>
